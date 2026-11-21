@@ -1,0 +1,5 @@
+/target
+*.png
+!docs/*.png
+!styles/*.png
+.DS_Store

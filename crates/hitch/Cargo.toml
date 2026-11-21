@@ -1,0 +1,10 @@
+[package]
+name = "hitch"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+rune = { workspace = true, features = ["tooling"] }
+rune-kit = { workspace = true }
+hitch-core = { path = "../hitch-core" }
