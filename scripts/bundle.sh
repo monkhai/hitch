@@ -1,10 +1,8 @@
 #!/bin/sh
 # Builds Hitch.app (release) with the Paper Knot icon: target/release/Hitch.app
-# Signs with the keychain's Developer ID Application identity (hardened runtime, ready to
-# notarize); HITCH_SIGN_ID overrides it, and with neither it's signed ad hoc.
+# Signed ad hoc with hardened runtime; scripts/release.sh re-signs it with Developer ID.
 set -eu
 cd "$(dirname "$0")/.."
-: "${HITCH_SIGN_ID:=$(security find-identity -v -p codesigning | sed -n 's/.*"\(Developer ID Application: .*\)"/\1/p' | head -1)}"
 cargo build -p hitch --release ${CARGO_JOBS:+-j "$CARGO_JOBS"}
 app=target/release/Hitch.app
 version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
@@ -34,10 +32,5 @@ cat > "$app/Contents/Info.plist" <<PLIST
 </dict>
 </plist>
 PLIST
-if [ -n "${HITCH_SIGN_ID:-}" ]; then
-  codesign --force --options runtime --timestamp --sign "$HITCH_SIGN_ID" "$app"
-else
-  echo "note: no Developer ID in the keychain; signing ad hoc" >&2
-  codesign --force --sign - "$app"
-fi
+codesign --force --options runtime --sign - "$app" 2>/dev/null
 echo "$app"

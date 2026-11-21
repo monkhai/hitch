@@ -20,12 +20,10 @@ open it and drag Hitch to Applications. It needs macOS 13 or later on Apple Sili
 - `scripts/bundle.sh` builds `target/release/Hitch.app` with the Paper Knot icon.
 - `scripts/dmg.sh` turns it into `target/dist/Hitch-<version>.dmg`: the app beside an
   Applications link, with the knot as the volume icon.
-- `scripts/release.sh` does both. `scripts/release.sh --publish` also uploads the DMG as
-  GitHub release `v<version>`, and refuses unless the DMG is notarized.
-- Signing is automatic. With a Developer ID Application certificate in the keychain, the app is
-  signed with hardened runtime. With `hitch-notary` credentials stored
-  (`xcrun notarytool store-credentials hitch-notary --apple-id … --team-id …`), the DMG is also
-  notarized and stapled. Without either, the app is signed ad hoc.
+- `scripts/release.sh` builds the app and has Xcode sign it with the team's Developer ID and
+  notarize it, using the Apple account Xcode is signed in to. It then staples the ticket and
+  packs the DMG. `scripts/release.sh --publish` also uploads the DMG as GitHub release
+  `v<version>`.
 
 ## Requests
 
