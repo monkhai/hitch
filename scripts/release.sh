@@ -2,7 +2,6 @@
 # The installer, signed and notarized: builds Hitch.app, has Xcode sign it with the team's
 # Developer ID and send it to Apple's notary service (through the account Xcode is signed in
 # to, so no extra credentials), staples the ticket, and packs target/dist/Hitch-<version>.dmg.
-# With --publish, uploads the DMG as GitHub release v<version>.
 set -eu
 cd "$(dirname "$0")/.."
 team=${HITCH_TEAM:-GLLM38Y5T6}
@@ -56,6 +55,3 @@ xcrun stapler validate -q "$app"
 spctl -a -t exec "$app"
 dmg=$(scripts/dmg.sh "$app")
 echo "$dmg"
-if [ "${1:-}" = "--publish" ]; then
-  gh release create "v$version" "$dmg" --title "Hitch $version" --generate-notes
-fi

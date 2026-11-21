@@ -12,18 +12,22 @@ The look follows `styles/README.md`.
 
 ## Install
 
-Download `Hitch-<version>.dmg` from [Releases](https://github.com/monkhai/hitch/releases/latest),
-open it and drag Hitch to Applications. It needs macOS 13 or later on Apple Silicon.
+Build it from source. You need Rust (the toolchain is pinned in `rust-toolchain.toml`) and
+macOS 13 or later.
+
+```sh
+git clone https://github.com/monkhai/hitch && cd hitch
+scripts/bundle.sh                        # builds target/release/Hitch.app
+cp -R target/release/Hitch.app /Applications/
+```
 
 ## Packaging
 
-- `scripts/bundle.sh` builds `target/release/Hitch.app` with the Paper Knot icon.
-- `scripts/dmg.sh` turns it into `target/dist/Hitch-<version>.dmg`: the app beside an
-  Applications link, with the knot as the volume icon.
-- `scripts/release.sh` builds the app and has Xcode sign it with the team's Developer ID and
-  notarize it, using the Apple account Xcode is signed in to. It then staples the ticket and
-  packs the DMG. `scripts/release.sh --publish` also uploads the DMG as GitHub release
-  `v<version>`.
+- `scripts/dmg.sh` packs the app into `target/dist/Hitch-<version>.dmg`: the app beside an
+  Applications link, with the Paper Knot as the volume icon.
+- `scripts/release.sh` builds the app and has Xcode sign it with a Developer ID and notarize it,
+  using the Apple account Xcode is signed in to (`HITCH_TEAM` sets the team). It then staples
+  the ticket and packs the DMG.
 
 ## Requests
 
