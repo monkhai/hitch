@@ -8,6 +8,8 @@
 
 <p align="center">
   <a href="https://hitch.monkhai.dev/">Website</a> ·
+  <a href="https://hitch.monkhai.dev/app/">Try in your browser</a> ·
+  <a href="https://hitch.monkhai.dev/#watch">Watch a demo</a> ·
   <a href="#install">Build from source</a> ·
   <a href="#keys">Keyboard shortcuts</a>
 </p>
