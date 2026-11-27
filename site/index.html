@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hitch · A keyboard-first API client for macOS</title>
+  <meta name="description" content="Send HTTP requests, listen to server-sent events, and open WebSockets in a native, keyboard-first macOS workspace.">
+  <meta name="theme-color" content="#f8f3ea">
+  <link rel="canonical" href="https://hitch.monkhai.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hitch · Make the request. Stay in flow.">
+  <meta property="og:description" content="HTTP, WebSockets, and server-sent events in a native macOS workspace built around the keyboard.">
+  <meta property="og:url" content="https://hitch.monkhai.dev/">
+  <meta property="og:image" content="https://hitch.monkhai.dev/assets/workspace.png">
+  <meta property="og:image:alt" content="Hitch showing a GET request and a POST request side by side, each with its JSON response">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead shell">
+    <a class="wordmark" href="/" aria-label="Hitch home">
+      <img src="assets/paper-knot.png" width="46" height="46" alt="">
+      <span>Hitch</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#workspace">Workspace</a>
+      <a href="#install">Install</a>
+      <a class="source-link" href="https://github.com/monkhai/hitch">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Native macOS app</p>
+        <h1 id="hero-title">Make the request.<br><em>Stay in flow.</em></h1>
+        <p class="lede">A keyboard-first API client for HTTP, WebSockets, and server-sent events. Open the request, split the pane, and keep the response in view.</p>
+        <a class="button button-rose" href="#install">Build from source <span aria-hidden="true">↓</span></a>
+        <p class="requirements">macOS 13 or later · MIT licensed</p>
+      </div>
+
+      <div class="gallery" id="workspace" aria-label="Hitch workspace screenshots">
+        <div class="screen">
+          <figure id="shot-workspace" role="tabpanel" aria-labelledby="tab-workspace">
+            <a href="assets/workspace.png" aria-label="View split workspace screenshot at full size">
+              <img src="assets/workspace.png" width="2360" height="1520" fetchpriority="high" alt="Hitch in dark appearance. A GET request and a POST request sit in split panes, with their JSON responses below.">
+            </a>
+          </figure>
+          <figure id="shot-palette" role="tabpanel" aria-labelledby="tab-palette" hidden>
+            <a href="assets/palette.png" aria-label="View command palette screenshot at full size">
+              <img src="assets/palette.png" width="2360" height="1520" loading="lazy" alt="Hitch in light appearance with the keyboard command palette open above the request panes.">
+            </a>
+          </figure>
+          <figure id="shot-stream" role="tabpanel" aria-labelledby="tab-stream" hidden>
+            <a href="assets/stream.png" aria-label="View live stream screenshot at full size">
+              <img src="assets/stream.png" width="2360" height="1520" loading="lazy" alt="Hitch showing a server-sent event stream beside an HTTP request and its response.">
+            </a>
+          </figure>
+        </div>
+        <div class="gallery-controls" role="tablist" aria-label="Screenshots" hidden>
+          <button id="tab-workspace" type="button" role="tab" aria-selected="true" aria-controls="shot-workspace">Split workspace</button>
+          <button id="tab-palette" type="button" role="tab" aria-selected="false" aria-controls="shot-palette" tabindex="-1">Command palette</button>
+          <button id="tab-stream" type="button" role="tab" aria-selected="false" aria-controls="shot-stream" tabindex="-1">Live streams</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="workflow shell" aria-labelledby="workflow-title">
+      <div class="workflow-intro">
+        <h2 id="workflow-title">Your requests,<br><em>within reach.</em></h2>
+        <p>Keep related requests on screen, move between panes with the keyboard, and pick up where you left off when you reopen Hitch.</p>
+      </div>
+      <div class="features">
+        <article>
+          <div class="example" aria-label="Command D and Shift Command D">
+            <kbd>⌘D</kbd><kbd>⇧⌘D</kbd>
+          </div>
+          <h3>Compare requests side by side</h3>
+          <p>Split right or down to compare responses. Group work into tabs and zoom into a single pane when you need the space.</p>
+        </article>
+        <article>
+          <div class="example" aria-label="Command K and Command P">
+            <kbd>⌘K</kbd><kbd>⌘P</kbd>
+          </div>
+          <h3>Find any request from the keyboard</h3>
+          <p>Run a command, then jump to an open tab, a saved request, or a recent send. Vim bindings are available in editors.</p>
+        </article>
+        <article>
+          <div class="example" aria-label="HTTP, SSE and WebSocket">
+            <code class="protocol http">HTTP</code><code class="protocol sse">SSE</code><code class="protocol ws">WS</code>
+          </div>
+          <h3>Watch events as they arrive</h3>
+          <p>Follow a server-sent event stream or send and receive WebSocket messages next to an ordinary HTTP request.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="install shell" id="install" aria-labelledby="install-title">
+      <div class="install-copy">
+        <p class="eyebrow">Open source for macOS</p>
+        <h2 id="install-title">Take Hitch<br><em>for a spin.</em></h2>
+        <p>Build the app with Rust on macOS 13 or later. Open <strong>Hitch</strong> from Applications when the build finishes.</p>
+        <a class="text-link" href="https://github.com/monkhai/hitch#install">Read the GitHub setup guide <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span>Terminal</span>
+          <button type="button" id="copy-commands" hidden>Copy commands</button>
+        </div>
+        <pre><code id="install-commands">git clone https://github.com/monkhai/hitch.git
+cd hitch
+scripts/bundle.sh
+ditto target/release/Hitch.app /Applications/Hitch.app</code></pre>
+        <span id="copy-status" class="visually-hidden" role="status"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer shell">
+    <a class="wordmark" href="/" aria-label="Hitch home">
+      <img src="assets/paper-knot.png" width="36" height="36" alt="">
+      <span>Hitch</span>
+    </a>
+    <p>Native macOS app built with Rust and Rune.</p>
+    <div class="footer-links">
+      <a href="https://github.com/monkhai/hitch/blob/main/LICENSE">MIT license</a>
+      <a href="https://github.com/monkhai/hitch">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,25 +1,43 @@
-# Hitch
+<p align="center">
+  <img src="site/assets/paper-knot.png" width="88" height="88" alt="Hitch Paper Knot icon">
+</p>
 
-A fast, keyboard-first replacement for Postman: HTTP, HTTPS, WebSockets and Server-Sent Events,
-in tabs of split panes. Native macOS app built on [Rune](https://github.com/anomalyco/rune)
-(GPU-rendered Rust UI) with the native menu bar, native pop-up menus and window chrome.
+<h1 align="center">Hitch</h1>
 
-```sh
-cargo run --release -p hitch
-```
+<p align="center">A keyboard-first API client for macOS.</p>
 
-The look follows `styles/README.md`.
+<p align="center">
+  <a href="https://hitch.monkhai.dev/">Website</a> ·
+  <a href="#install">Build from source</a> ·
+  <a href="#keys">Keyboard shortcuts</a>
+</p>
+
+![Hitch showing a GET request and a POST request side by side, each with its JSON response](site/assets/workspace.png)
+
+## The workspace
+
+- Split right or down to compare requests and responses. Group related work into tabs and zoom into a pane when you need the space.
+- Press <kbd>⌘K</kbd> for commands or <kbd>⌘P</kbd> to open a tab, saved request, or recent send. Use Vim bindings in the editors.
+- Send HTTP requests, follow server-sent events, and exchange WebSocket messages in the same workspace.
+
+| Command palette | Live event stream |
+| :--- | :--- |
+| [![The command palette in Hitch’s light appearance](site/assets/palette.png)](site/assets/palette.png) | [![A live server-sent event stream next to an HTTP request](site/assets/stream.png)](site/assets/stream.png) |
+
+Hitch is built in Rust with [Rune](https://github.com/anomalyco/rune), with native macOS menus and window controls. The screenshots use a demo API and the [Paper Knot palette](styles/README.md).
 
 ## Install
 
-Build it from source. You need Rust (the toolchain is pinned in `rust-toolchain.toml`) and
-macOS 13 or later.
+You need [Rust via rustup](https://rustup.rs/) and macOS 13 or later. The repository pins the Rust toolchain.
 
 ```sh
-git clone https://github.com/monkhai/hitch && cd hitch
-scripts/bundle.sh                        # builds target/release/Hitch.app
-cp -R target/release/Hitch.app /Applications/
+git clone https://github.com/monkhai/hitch.git
+cd hitch
+scripts/bundle.sh
+ditto target/release/Hitch.app /Applications/Hitch.app
 ```
+
+Open **Hitch** from Applications. To run directly from the checkout, use `cargo run --release -p hitch`.
 
 ## Packaging
 
